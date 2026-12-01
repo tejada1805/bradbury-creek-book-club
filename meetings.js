@@ -3,7 +3,7 @@ const upcomingMeetings = [
     title: 'Hooked: A Dark Christmas',
     date: 'December 2026',
     description: 'An enchanting evening of dark romance, Christmas celebrations, games, holiday treats, and book discussions inspired by Emily McIntire.',
-    image: 'assets/hooked-christmas.jpg',
+    image: 'assets/hook.png',
     genre: 'romance',
     tag: 'Upcoming Meeting'
   }
