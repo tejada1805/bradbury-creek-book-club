@@ -1,50 +1,111 @@
 const upcomingMeetings = [
   {
     title: 'Hooked: A Dark Christmas',
-    date: 'December 2026 — Date to be announced',
-    description: 'Join us for a dark and enchanting Christmas gathering inspired by Hooked by Emily McIntire. Enjoy festive decorations, book discussions, holiday treats, games, and awards.',
+    date: 'December 2026',
+    description: 'An enchanting evening of dark romance, Christmas celebrations, games, holiday treats, and book discussions inspired by Emily McIntire.',
+    image: 'assets/hooked-christmas.jpg',
     genre: 'romance',
-    icon: '❄',
     tag: 'Upcoming Meeting'
   }
 ];
 
 const pastMeetings = [
   {
-    title: 'BooksGiving: The Witch & Gray After Dark',
+    title: 'BooksGiving',
     date: 'November 13, 2026',
-    description: 'A cozy Thanksgiving-inspired gathering hosted by Carla, combining thrilling stories, good food, games, and gratitude for our bookish community.',
+    description: 'The Witch & Gray After Dark. A cozy Thanksgiving-inspired gathering hosted by Carla.',
+    image: 'assets/grey.png',
     genre: 'thriller',
-    icon: '🍂',
     tag: 'Past Meeting'
   },
   {
     title: 'Dear Debbie: Murder at the Book Club',
     date: 'October 9, 2026',
-    description: 'Hosted by Amy, an unforgettable evening of secrets, suspects, murder mystery investigations, and detective awards.',
+    description: 'Hosted by Amy. An evening of secrets, suspects, murder mystery games, and detective awards.',
+    image: 'assets/debbie.png',
     genre: 'thriller',
-    icon: '✧',
     tag: 'Past Meeting'
   },
   {
     title: 'The Bayou Never Tells',
     date: 'August 21, 2026',
-    description: 'A mysterious Southern-inspired gathering filled with butterflies, book discussions, and themed bingo.',
+    description: 'A mysterious Southern-inspired gathering with butterflies, book discussions, and themed bingo.',
+    image: 'assets/bayou.png',
     genre: 'thriller',
-    icon: '🦋',
     tag: 'Past Meeting'
   },
   {
     title: 'Flock',
     date: 'July 31, 2026',
-    description: 'An evening inspired by Kate Stewart’s Flock, featuring themed decorations, book discussions, and bingo.',
+    description: 'An evening inspired by Kate Stewart’s Flock with themed decorations, games, and book discussions.',
+    image: 'assets/flok.png',
     genre: 'romance',
-    icon: '♥',
     tag: 'Past Meeting'
   }
 ];
 
-// Replace or remove past entries if your final club records differ.
-function renderEvents(id,events){const container=document.getElementById(id);for(const e of events){const article=document.createElement('article');article.className='event '+(e.genre||'');const banner=document.createElement('div');banner.className='banner';banner.textContent=e.icon||'✦';const content=document.createElement('div');content.className='content';const date=document.createElement('div');date.className='date';date.textContent=e.date;const title=document.createElement('h3');title.textContent=e.title;const desc=document.createElement('p');desc.textContent=e.description;const tag=document.createElement('span');tag.className='pill';tag.textContent=e.tag||'Meeting';content.append(date,title,desc,tag);article.append(banner,content);container.append(article)}}
-renderEvents('upcoming-events',upcomingMeetings);renderEvents('past-events',pastMeetings);
-const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened))});
+function renderEvents(id, events) {
+  const container = document.getElementById(id);
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  for (const e of events) {
+    const article = document.createElement('article');
+    article.className = 'event ' + (e.genre || '');
+
+    const banner = document.createElement('div');
+    banner.className = 'banner';
+
+    const link = document.createElement('a');
+    link.href = e.image;
+    link.target = '_blank';
+    link.rel = 'noopener';
+
+    const img = document.createElement('img');
+    img.src = e.image;
+    img.alt = e.title;
+    img.loading = 'lazy';
+
+    img.onerror = () => {
+      banner.textContent = '✦';
+    };
+
+    link.appendChild(img);
+    banner.appendChild(link);
+
+    const content = document.createElement('div');
+    content.className = 'content';
+
+    const date = document.createElement('div');
+    date.className = 'date';
+    date.textContent = e.date;
+
+    const title = document.createElement('h3');
+    title.textContent = e.title;
+
+    const desc = document.createElement('p');
+    desc.textContent = e.description;
+
+    const tag = document.createElement('span');
+    tag.className = 'pill';
+    tag.textContent = e.tag;
+
+    content.append(date, title, desc, tag);
+    article.append(banner, content);
+    container.appendChild(article);
+  }
+}
+
+renderEvents('upcoming-events', upcomingMeetings);
+renderEvents('past-events', pastMeetings);
+
+const menu = document.getElementById('menu');
+const nav = document.getElementById('nav');
+
+if (menu && nav) {
+  menu.addEventListener('click', () => {
+    const opened = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(opened));
+  });
+}
