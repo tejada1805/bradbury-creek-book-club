@@ -1,6 +1,6 @@
 // Edit this list whenever you want to add a book. Upload the cover into assets/ first.
-const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+const SUPABASE_URL = 'https://yhtlfczgcdgmxpbmijoq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_y6T5Q6bPNNhRGmVtkAtVpA_38do6gDg';
 const books = [
  {title:'Flock',author:'Kate Stewart',genre:'Romance',image:'assets/flock.jpg',description:'Add your club discussion notes or a short description here.',rating:'Not rated yet',meeting:'Meeting details to be added'},
  {title:'The Bayou Never Tells',author:'Chelley St. Clair',genre:'Psychological Thriller',image:'assets/bayou.jpg',description:'Add your club discussion notes or a short description here.',rating:'Not rated yet',meeting:'Meeting details to be added'},
