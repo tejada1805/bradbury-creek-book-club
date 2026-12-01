@@ -150,4 +150,16 @@
   #upcoming-events h3 {
     font-size: 27px;
   }
+  #upcoming-events .banner img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+}
+
+#upcoming-events .event:hover img {
+  transform: none;
+}
 }
