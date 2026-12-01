@@ -117,8 +117,8 @@ async function ratingRequest(path, options = {}) {
     throw new Error(`Database error: ${response.status}`);
   }
 
-  return response.status === 204 ? null : response.json();
-}
+const responseText = await response.text();
+return responseText.trim() ? JSON.parse(responseText) : null;}
 
 async function loadRatings(bookId) {
   const rows = await ratingRequest(
